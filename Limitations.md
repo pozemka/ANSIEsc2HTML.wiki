@@ -24,7 +24,7 @@ This will produce code like this:
 <span style="background-color:#af87ff">
 <b> EvErYtHiNg
 </span>      <!--SPAN was closed while B is still opened-->
-EvErYtHiNg but backgroun
+EvErYtHiNg but background
 </b>
 </font>
 ```
