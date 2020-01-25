@@ -28,3 +28,4 @@ EvErYtHiNg but background
 </b>
 </font>
 ```
+This is not correct HTML code. Despite some browsers still render this example correct, users should not rely on this.
