@@ -5,14 +5,10 @@ Ideogram attributes are not supported:
 ```
 \x1b[62m\x1b[65m
 ```
-Will produce two run-time warnings 
-```
-Warning: unsupported SGR: 62
-Warning: unsupported SGR: 65
-```
+Unsupported parameters will be silently ignored.
 
 ## Parameters close order
-For now library can correctly disable SGR parameters only in reverse order they where enabled. Terminal emulators can disable them in any order.
+For now library can correctly disable SGR parameters only in reverse order they where enabled. Terminal emulators can disable them in any order. Library will always close tags in the order they are opened.
 ### Examples
 ```
 \x1b[38;5;208;48;5;141;1m EvErYtHiNg \x1b[49m EvErYtHiNg but background
@@ -23,9 +19,11 @@ This will produce code like this:
 <font color="#ff8700">
 <span style="background-color:#af87ff">
 <b> EvErYtHiNg
-</span>      <!--SPAN was closed while B is still opened-->
+</b>      <!-- b (BOLD) closed instead of span (BG) -->
 EvErYtHiNg but background
-</b>
+</span>
 </font>
 ```
-This is not correct HTML code. Despite some browsers still render this example correct, users should not rely on this.
+This is correct HTML code but with output tags closing order not matching input
+
+**NOTE:** prior version 1.1.0 library produced incorrect HTML but with output tags closing order matching input.
