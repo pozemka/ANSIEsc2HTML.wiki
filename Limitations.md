@@ -7,7 +7,7 @@ Ideogram attributes are not supported:
 ```
 Unsupported parameters will be silently ignored.
 
-## Parameters close order (for simpleParse() only)
+## Parameters close order (simpleParse vs strictParse)
 `simpleParse` function can correctly disable SGR parameters only in reverse order they where enabled. Terminal emulators can disable them in any order. It will always close tags in the order they are opened.
 ### Examples
 ```
