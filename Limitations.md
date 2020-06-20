@@ -7,8 +7,8 @@ Ideogram attributes are not supported:
 ```
 Unsupported parameters will be silently ignored.
 
-## Parameters close order
-For now library can correctly disable SGR parameters only in reverse order they where enabled. Terminal emulators can disable them in any order. Library will always close tags in the order they are opened.
+## Parameters close order (for simpleParse() only)
+`simpleParse` function can correctly disable SGR parameters only in reverse order they where enabled. Terminal emulators can disable them in any order. It will always close tags in the order they are opened.
 ### Examples
 ```
 \x1b[38;5;208;48;5;141;1m EvErYtHiNg \x1b[49m EvErYtHiNg but background
@@ -25,5 +25,15 @@ EvErYtHiNg but background
 </font>
 ```
 This is correct HTML code but with output tags closing order not matching input
+
+`strictParse` however will produce both correct HTML and correct closing tags:
+```html
+<font color="#ff8700">
+<span style="background-color:#af87ff">
+<b> EvErYtHiNg 
+</b></span>    <!-- b (BOLD) and span (BG) closed then b reopened -->
+<b> EvErYtHiNg but background</b>
+</font>
+```
 
 **NOTE:** prior version 1.1.0 library produced incorrect HTML but with output tags closing order matching input.
