@@ -24,7 +24,7 @@ EvErYtHiNg but background
 </span>
 </font>
 ```
-This is correct HTML code but with output tags closing order not matching input
+This is correct HTML code but with output tags closing order not matching input.
 
 `strictParse` however will produce both correct HTML and correct closing tags:
 ```html
