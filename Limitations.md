@@ -8,7 +8,9 @@ Ideogram attributes are not supported:
 Unsupported parameters will be silently ignored.
 
 ## Parameters close order (simpleParse vs strictParse)
-`simpleParse` function can correctly disable SGR parameters only in reverse order they where enabled. Terminal emulators can disable them in any order. It will always close tags in the order they are opened.
+`simpleParse` function can correctly disable SGR parameters only in reverse order they where enabled. It will always close tags in the order they are opened.
+
+`strictParse` function, when encounters wrong close order, it closes tags in reverse order until finds the expected one, and then reopens closed tags.
 ### Examples
 ```
 \x1b[38;5;208;48;5;141;1m EvErYtHiNg \x1b[49m EvErYtHiNg but background
